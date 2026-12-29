@@ -1,0 +1,14 @@
+{
+    "CC header guard": {
+        "prefix": "ccguard",
+        "body": [
+            "#ifndef CC_${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H",
+            "#define CC_${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H",
+            "",
+            "$0",
+            "",
+            "#endif /* CC_${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H */"
+        ],
+        "description": "Insert CC include guard"
+    }
+}
