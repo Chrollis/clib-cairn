@@ -1,21 +1,25 @@
-#include <cc/assert.h>
-#include <cc/exception.h>
-#include <cc/vector.h>
+#include <cc/bitset.h>
+#include <cc/iterator.h>
 #include <stdio.h>
 
-CC_VECTOR_DECL(int)
-
-int main(void) {
-    cc_assert(1);
-    CCVector_int a = cc_vector_int_ctor();
-    int v = 0;
-    cc_vector_push_back(int, &a, &v);
-    v++;
-    cc_vector_push_back(int, &a, &v);
-    printf(
-        "%d, %d, %zu, %zu", *cc_vector_int_front(&a),
-        *cc_vector_int_back(&a), a.size, a.capacity);
-    return CC_OK;
+void print_bool(bool bit, size_t index, size_t no) {
+    (void)no;
+    printf("%zu: %d\n", index, bit ? 1 : 0);
 }
 
-CC_VECTOR_IMPL(int)
+int main(void) {
+    CCBitset bitset = cc_bitset_ctor();
+    for (int i = 0; i < 10; ++i) {
+        cc_bitset_push_back(&bitset, i % 2 == 1);
+    }
+    cc_bitset_resize(&bitset, 16, 0);
+    printf("%zu\n", bitset.capacity);
+    cc_for_each(
+        bitset, bitset.size, cc_bitset_get, print_bool, 0);
+    const uint8_t text[] = {1, 2, 3, 4, 5};
+    cc_bitset_assign_bytes(&bitset, text, 5 * 8);
+    printf("%zu\n", bitset.capacity);
+    cc_for_each(
+        bitset, bitset.size, cc_bitset_get, print_bool, 0);
+    return 0;
+}

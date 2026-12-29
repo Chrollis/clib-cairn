@@ -13,3 +13,7 @@ clib_cairn_add_test(test_vector
     test_vector.c
     test_vector_impl.c
 )
+
+clib_cairn_add_test(test_bitset
+    test_bitset.c
+)

@@ -19,6 +19,7 @@ endfunction()
 
 set(CLIB_CAIRN_SOURCES
     src/assert.c
+    src/bitset.c
 )
 
 add_library(clib_cairn STATIC ${CLIB_CAIRN_SOURCES})
