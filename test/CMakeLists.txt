@@ -17,3 +17,8 @@ clib_cairn_add_test(test_vector
 clib_cairn_add_test(test_bitset
     test_bitset.c
 )
+
+clib_cairn_add_test(test_deque
+    test_deque.c
+    test_deque_impl.c
+)
