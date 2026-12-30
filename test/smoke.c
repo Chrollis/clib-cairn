@@ -1,36 +1,33 @@
-#include <cc/deque.h>
 #include <cc/iterator.h>
+#include <cc/queue.h>
+#include <cc/stack.h>
 #include <stdio.h>
 
-void print_int(int *val, size_t index, size_t no) {
-    (void)no;
-    (void)index;
-    printf("%d, ", *val);
-}
-
-CC_DEQUE_DECL(int)
+CC_STACK_DECL_WITH_DEQUE(int)
+CC_QUEUE_DECL(int)
 
 int main(void) {
-    CCDeque_int deque = cc_deque_int_ctor();
-    for (int i = 0; i < 10; ++i) {
-        cc_deque_int_push_back(&deque, &i);
+    CCStack_int st = cc_stack_int_ctor();
+    for (int i = 0; i < 5; ++i) {
+        cc_stack_int_push(&st, &i);
     }
-    for (int i = 0; i < 10; ++i) {
-        cc_deque_int_push_front(&deque, &i);
+    for (int i = 0; i < 5; ++i) {
+        printf("%d, ", *cc_stack_int_top_const(&st));
+        cc_stack_int_pop(&st);
     }
-    cc_for_each(
-        deque, deque.size, cc_deque_int_get, print_int, 0);
-    for (int i = 0; i < 10; ++i) {
-        cc_deque_int_pop_back(&deque);
+    printf("\n");
+    CCQueue_int q = cc_queue_int_ctor();
+    for (int i = 0; i < 5; ++i) {
+        cc_queue_int_push(&q, &i);
     }
-    cc_for_each(
-        deque, deque.size, cc_deque_int_get, print_int, 0);
-    for (int i = 0; i < 10; ++i) {
-        cc_deque_int_pop_front(&deque);
+    for (int i = 0; i < 5; ++i) {
+        printf("%d, ", *cc_queue_int_front_const(&q));
+        cc_queue_int_pop(&q);
     }
-    cc_for_each(
-        deque, deque.size, cc_deque_int_get, print_int, 0);
+    printf("\n");
+
     return 0;
 }
 
-CC_DEQUE_IMPL(int)
+CC_STACK_IMPL_WITH_DEQUE(int)
+CC_QUEUE_IMPL(int)

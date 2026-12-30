@@ -22,3 +22,13 @@ clib_cairn_add_test(test_deque
     test_deque.c
     test_deque_impl.c
 )
+
+clib_cairn_add_test(test_stack
+    test_stack.c
+    test_stack_queue_impl.c
+)
+
+clib_cairn_add_test(test_queue
+    test_queue.c
+    test_stack_queue_impl.c
+)
