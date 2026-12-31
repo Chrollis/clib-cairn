@@ -32,3 +32,8 @@ clib_cairn_add_test(test_queue
     test_queue.c
     test_stack_queue_impl.c
 )
+
+clib_cairn_add_test(test_heap
+    test_heap.c
+    test_heap_impl.c
+)

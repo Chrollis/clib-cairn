@@ -1,33 +1,25 @@
-#include <cc/iterator.h>
-#include <cc/queue.h>
-#include <cc/stack.h>
+#include <cc/heap.h>
 #include <stdio.h>
 
-CC_STACK_DECL_WITH_DEQUE(int)
-CC_QUEUE_DECL(int)
+CC_HEAP_DECL_WITH_VECTOR(int)
+
+bool comp_int(const int *a, const int *b) {
+    return *a > *b;
+}
 
 int main(void) {
-    CCStack_int st = cc_stack_int_ctor();
-    for (int i = 0; i < 5; ++i) {
-        cc_stack_int_push(&st, &i);
+    int arr[] = {9, 4, 2, 3, 1, 0, 5, 7, 6, 8};
+    CCHeap_int pq = cc_heap_int_ctor(comp_int);
+    for (int i = 0; i < 10; ++i) {
+        cc_heap_int_push(&pq, arr + i);
     }
-    for (int i = 0; i < 5; ++i) {
-        printf("%d, ", *cc_stack_int_top_const(&st));
-        cc_stack_int_pop(&st);
+    int o;
+    for (int i = 0; i < 10; ++i) {
+        o = *cc_heap_int_top(&pq);
+        cc_heap_int_pop(&pq);
+        printf("%d, ", o);
     }
-    printf("\n");
-    CCQueue_int q = cc_queue_int_ctor();
-    for (int i = 0; i < 5; ++i) {
-        cc_queue_int_push(&q, &i);
-    }
-    for (int i = 0; i < 5; ++i) {
-        printf("%d, ", *cc_queue_int_front_const(&q));
-        cc_queue_int_pop(&q);
-    }
-    printf("\n");
-
     return 0;
 }
 
-CC_STACK_IMPL_WITH_DEQUE(int)
-CC_QUEUE_IMPL(int)
+CC_HEAP_IMPL_WITH_VECTOR(int)
