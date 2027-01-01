@@ -1,25 +1,29 @@
-#include <cc/heap.h>
+#include <cc/forward_list.h>
 #include <stdio.h>
 
-CC_HEAP_DECL_WITH_VECTOR(int)
-
-bool comp_int(const int *a, const int *b) {
-    return *a > *b;
-}
+CC_FORWARD_LIST_DECL(int)
 
 int main(void) {
-    int arr[] = {9, 4, 2, 3, 1, 0, 5, 7, 6, 8};
-    CCHeap_int pq = cc_heap_int_ctor(comp_int);
+    CCForwardList_int list = cc_forward_list_int_ctor();
+    CCForwardListNode_int *cur = &list.head;
     for (int i = 0; i < 10; ++i) {
-        cc_heap_int_push(&pq, arr + i);
+        cc_forward_list_int_insert_after(&cur, &i);
     }
-    int o;
-    for (int i = 0; i < 10; ++i) {
-        o = *cc_heap_int_top(&pq);
-        cc_heap_int_pop(&pq);
-        printf("%d, ", o);
+    for (int i = 0; i < 5; ++i) {
+        printf(
+            "%d, ",
+            *cc_forward_list_int_front_const(&list));
+        cc_forward_list_int_pop_front(&list);
+    }
+    CCForwardList_int copy = cc_forward_list_int_ctor();
+    cc_forward_list_int_copy(&list, &copy);
+    for (int i = 0; i < 5; ++i) {
+        printf(
+            "%d, ",
+            *cc_forward_list_int_front_const(&copy));
+        cc_forward_list_int_pop_front(&copy);
     }
     return 0;
 }
 
-CC_HEAP_IMPL_WITH_VECTOR(int)
+CC_FORWARD_LIST_IMPL(int)

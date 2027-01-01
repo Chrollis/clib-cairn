@@ -37,3 +37,8 @@ clib_cairn_add_test(test_heap
     test_heap.c
     test_heap_impl.c
 )
+
+clib_cairn_add_test(test_forward_list
+    test_forward_list.c
+    test_forward_list_impl.c
+)
